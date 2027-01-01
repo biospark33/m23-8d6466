@@ -38,7 +38,7 @@ ARG DEPS_IMAGE=deps
 # `bun run build:image`; the license sweep re-classifies the new tree and fails
 # the build if anything left policy. Dependabot's `docker` ecosystem
 # (.github/dependabot.yml) opens the bump PR weekly.
-FROM node:22-bookworm-slim@sha256:83f487e0a63425e5b4d146fb5e5be574bcbe1b7b843d3ebafdd95eaf7767a7e5 AS deps
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS deps
 
 WORKDIR /app
 
@@ -58,7 +58,7 @@ FROM ${DEPS_IMAGE} AS swept
 
 # ── runtime ─────────────────────────────────────────────────────────────────
 # F084: same digest as the `deps` stage above — see the bump procedure there.
-FROM node:22-bookworm-slim@sha256:83f487e0a63425e5b4d146fb5e5be574bcbe1b7b843d3ebafdd95eaf7767a7e5 AS runtime
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS runtime
 
 LABEL org.opencontainers.image.title="qds-factory" \
       org.opencontainers.image.description="QDS-Factory enterprise box: pi coding agent + vendored coms substrate" \
